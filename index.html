@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChadFlip Crypto Betting Game</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --brand-color: #ADFF00;
+        --brand-purple: #C026D3; /* Fuchsia 600 */
+        --background-dark: #0A0A0A;
+        --card-bg: rgba(22, 24, 29, 0.5); /* Semi-transparent for glass effect */
+        --border-color: rgba(45, 45, 45, 0.8);
+        --glow-color: rgba(173, 255, 0, 0.5);
+        --glow-purple: rgba(192, 38, 211, 0.6);
+      }
+      body {
+        font-family: 'Space Grotesk', sans-serif;
+        background-color: var(--background-dark);
+        background-image: radial-gradient(at 27% 37%, hsla(215, 98%, 61%, 0.1) 0px, transparent 50%),
+                          radial-gradient(at 97% 21%, hsla(125, 98%, 72%, 0.1) 0px, transparent 50%),
+                          radial-gradient(at 52% 99%, hsla(355, 98%, 76%, 0.1) 0px, transparent 50%),
+                          radial-gradient(at 10% 29%, hsla(256, 96%, 68%, 0.1) 0px, transparent 50%),
+                          radial-gradient(at 97% 96%, hsla(38, 60%, 74%, 0.1) 0px, transparent 50%),
+                          radial-gradient(at 33% 50%, hsla(222, 67%, 73%, 0.1) 0px, transparent 50%),
+                          radial-gradient(at 79% 53%, hsla(343, 68%, 79%, 0.1) 0px, transparent 50%);
+        --scrollbar-bg: var(--background-dark);
+        --scrollbar-thumb: var(--brand-color);
+      }
+       /* Custom Scrollbar */
+      ::-webkit-scrollbar { width: 8px; }
+      ::-webkit-scrollbar-track { background: var(--scrollbar-bg); }
+      ::-webkit-scrollbar-thumb {
+        background-color: var(--scrollbar-thumb);
+        border-radius: 10px;
+        border: 2px solid var(--scrollbar-bg);
+      }
+      html { scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-bg); }
+      
+      /* Web3Modal Button Styling */
+      w3m-button {
+        --w3m-accent-color: var(--brand-color);
+        --w3m-background-color: var(--brand-color);
+        --w3m-color: black;
+        --w3m-border-radius: 8px;
+        --w3m-font-family: 'Space Grotesk', sans-serif;
+        --w3m-font-weight: 600;
+        --w3m-box-shadow: 0 0 20px -5px var(--glow-color);
+        transition: all 0.3s ease;
+      }
+      w3m-button:hover {
+        --w3m-box-shadow: 0 0 25px 0px var(--glow-color);
+      }
+    </style>
+    <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand': '#ADFF00',
+            'brand-purple': '#C026D3',
+            'background': '#0A0A0A',
+            'surface': 'rgba(22, 24, 29, 0.5)',
+            'primary': '#E0E0E0',
+            'secondary': '#888888'
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.5s ease-out forwards',
+            'fade-in-up': 'fadeInUp 0.5s ease-out forwards',
+            'glow-pulse': 'glowPulse 2s infinite ease-in-out',
+            'particle-burst': 'particleBurst 1.5s ease-out forwards',
+            'progress-glow': 'progressGlow 2s infinite ease-in-out'
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: 0 },
+              '100%': { opacity: 1 },
+            },
+            fadeInUp: {
+              '0%': { opacity: 0, transform: 'translateY(20px)' },
+              '100%': { opacity: 1, transform: 'translateY(0)' },
+            },
+            glowPulse: {
+              '0%, 100%': { boxShadow: '0 0 15px -5px var(--glow-color)' },
+              '50%': { boxShadow: '0 0 25px 0px var(--glow-color)' },
+            },
+            particleBurst: {
+                '0%': { transform: 'scale(0.5) translate(var(--tx-start), var(--ty-start))', opacity: 1 },
+                '100%': { transform: 'scale(0) translate(var(--tx-end), var(--ty-end))', opacity: 0 }
+            },
+            progressGlow: {
+               '0%, 100%': { filter: 'drop-shadow(0 0 2px var(--brand-color))' },
+               '50%': { filter: 'drop-shadow(0 0 5px var(--brand-color))' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "wagmi": "https://aistudiocdn.com/wagmi@^2.16.9",
+    "@web3modal/wagmi/": "https://aistudiocdn.com/@web3modal/wagmi@^5.1.11/",
+    "recharts": "https://aistudiocdn.com/recharts@^3.1.2",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.542.0",
+    "viem": "https://aistudiocdn.com/viem@^2.36.0",
+    "@tanstack/react-query": "https://aistudiocdn.com/@tanstack/react-query@^5.51.11"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
